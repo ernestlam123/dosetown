@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How real are the dummies? | Dosetown</title>
+  <meta name="description" content="A Dosetown dummy takes the same label test as 359 patients in a published study. The result is shown here, good or bad.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="/dom.js">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/how-real.js"></script>
+</head>
+<body class="loading">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="bar">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">Dosetown</a>
+    <nav aria-label="Main">
+      <a href="/#try">Test your own label</a>
+      <a href="/how-real" aria-current="page">How real are the dummies?</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page headline">
+      <h1>How real are the dummies?</h1>
+      <div class="prose">
+        <p>In a study published in 2009, 359 patients read ten pill labels and explained how they would take the medicine. One of our dummies takes the same test, and we publish the result here, good or bad.</p>
+        <p id="answer" class="answer" aria-live="polite">Loading the comparison.</p>
+        <noscript><p>This page needs JavaScript to draw the comparison.</p></noscript>
+      </div>
+    </section>
+
+    <section class="page" aria-labelledby="h-chart">
+      <h2 id="h-chart">Who read each label correctly</h2>
+      <p class="prose small">Each row is one label. The three columns are the reading groups from the study. Further right means more correct answers.</p>
+      <ul id="legend" class="legend" aria-hidden="true"></ul>
+      <div id="chart" class="dots" role="img" aria-label="Dot plot. All values are in the table below it."></div>
+      <details class="table">
+        <summary>Show all numbers as a table</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="All numbers"><table id="table"></table></div>
+      </details>
+    </section>
+
+    <section class="row" aria-labelledby="h-how">
+      <h2 id="h-how">How the dummy reads</h2>
+      <div class="prose">
+        <p>The study sorted patients with REALM, a test of 66 health words read aloud. Our “Limited vocabulary” dummy misses each uncommon word as often as the middle of a REALM group missed its words: 4% for adequate readers, 20% for marginal readers and 67% for low readers.</p>
+        <p>None of these numbers was fitted to the study's results. We had planned to tune the dummy on the three atenolol labels. When we looked at the masks, we saw that hiding their uncommon words leaves the dose readable, so there was nothing to tune.</p>
+        <p>Code hides the words. A language model acts on what is left, and code scores the action. Every possible mask is read 20 times.</p>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="h-miss">
+      <h2 id="h-miss">What the dummy cannot show</h2>
+      <div class="prose">
+        <p>“Take 1 pill by mouth every 12 hours.” confused more patients than any other label. Every word in it is common, so the mask hides nothing and the dummy reads all of it. People stumble over more than vocabulary: they also have to turn an interval into times of day.</p>
+        <div id="gaps"></div>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="h-limits">
+      <h2 id="h-limits">Limits of this comparison</h2>
+      <div class="prose">
+        <ul>
+          <li>The study measured whether patients understood a label, not what they did at home.</li>
+          <li>Only one of the six dummies has a match in this study. The other five are assumptions that nobody has checked against people.</li>
+          <li>The patients came from clinics in three US cities in 2006. Most were women, and all spoke English.</li>
+          <li>The language model may have read this paper during its training.</li>
+          <li>Our scoring rules are close to the study's rules, but not the same. The study used doctors to rate each answer.</li>
+        </ul>
+        <p>Source: Davis TC, Federman AD, Bass PF, and others. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2607498">Improving patient understanding of prescription drug label instructions</a>. J Gen Intern Med. 2009;24(1):57–62. The <a href="/data/study.json">study numbers</a> and <a href="/data/validation.json">our result</a> are open as data files.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Educational prototype. Not clinically validated. Not for patient care.</p>
+    <p><a href="/privacy">Privacy</a> <a href="https://github.com/YOUR-GITHUB/dosetown">Source code</a></p>
+  </footer>
+</body>
+</html>

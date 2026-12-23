@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dosetown: crash-test dummies for medicine labels</title>
+  <meta name="description" content="Six dummies live by a medicine label for 72 simulated hours. An AI agent rewrites the label and tests it again. Educational prototype.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="/stage.js">
+  <link rel="modulepreload" href="/dom.js">
+  <link rel="modulepreload" href="/loop.js">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body class="loading">
+  <a class="skip" href="#main">Skip to the test</a>
+  <header class="bar">
+    <a class="brand" href="/" aria-current="page"><img src="/favicon.svg" alt="" width="26" height="26">Dosetown</a>
+    <nav aria-label="Main">
+      <a href="#try">Test your own label</a>
+      <a href="/how-real">How real are the dummies?</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <p id="placeholder" class="placeholder" hidden>Placeholder data. These doses come from a scripted stand-in, not from Gemini. They are not results.</p>
+
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title"><span>Cars get <span class="keep">crash-tested.</span></span> <span>Pill labels get printed.</span></h1>
+        <p>Six dummies live by this label for 72 simulated hours. An AI agent then rewrites it and tests it again.</p>
+        <div class="field">
+          <label id="source" for="runs">Recorded run</label>
+          <select id="runs"></select>
+        </div>
+        <fieldset id="versions" class="versions"><legend class="sr-only">Label version</legend></fieldset>
+        <div id="labelCard" class="label-card"></div>
+        <p id="verdict" class="verdict" tabindex="-1"></p>
+        <noscript><p>Dosetown needs JavaScript to show the test.</p></noscript>
+      </div>
+
+      <div id="town" class="town">
+        <h2 class="sr-only">The building</h2>
+        <span id="orb" class="orb" aria-hidden="true"></span>
+        <ul id="rooms" class="building" aria-label="Six dummies, one per room"></ul>
+      </div>
+
+      <div class="street" role="group" aria-label="Clock">
+        <button id="play" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg><span>Play</span></button>
+        <p id="clock" class="clock">Day 1, 00:00</p>
+        <input id="hour" type="range" min="0" max="72" step="1" value="0" aria-label="Simulated hour">
+      </div>
+    </section>
+    <p id="announce" class="sr-only" aria-live="polite"></p>
+
+    <section class="row" aria-labelledby="h-agent">
+      <h2 id="h-agent">What the agent did</h2>
+      <ol id="log" class="log"></ol>
+    </section>
+
+    <section class="row" aria-labelledby="h-sign">
+      <h2 id="h-sign">Before anyone uses this label</h2>
+      <ul id="signoff" class="plain"></ul>
+    </section>
+
+    <section class="row" id="try" aria-labelledby="h-try">
+      <h2 id="h-try">Test your own label</h2>
+      <div>
+        <form id="labelForm">
+          <div class="field">
+            <label for="label">Medicine label</label>
+            <textarea id="label" rows="3" maxlength="600" required aria-describedby="labelHelp">Take two tablets by mouth twice daily.</textarea>
+            <p id="labelHelp" class="small">One medicine in tablets, pills or capsules, with a fixed dose. The text goes to Google's Gemini API. <a href="/privacy">What happens to it</a></p>
+          </div>
+          <label class="check"><input id="adult" type="checkbox" required> I am 18 or older, and this label has no names or other personal details.</label>
+          <button class="primary">Read this label</button>
+        </form>
+
+        <form id="planForm" hidden>
+          <h3 id="planTitle" tabindex="-1">Is this what the label should mean?</h3>
+          <p class="small">Correct anything that is wrong. The dummies are scored against these numbers.</p>
+          <div class="fields">
+            <div class="field"><label for="pills">Pills each time</label><input id="pills" type="number" min="0.25" max="20" step="0.25" inputmode="decimal" required></div>
+            <div class="field"><label for="times">Times per day</label><input id="times" type="number" min="1" max="8" step="1" inputmode="numeric" required></div>
+            <div class="field"><label for="days">Number of days</label><input id="days" type="number" min="1" max="365" step="1" inputmode="numeric" aria-describedby="daysHelp"></div>
+          </div>
+          <p id="daysHelp" class="small">Leave the number of days empty if the label does not give one.</p>
+          <button class="primary">Yes, crash-test it</button>
+        </form>
+        <p id="formStatus" class="form-status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="h-limits">
+      <h2 id="h-limits">What this prototype can and can't do</h2>
+      <div class="prose">
+        <p>Dosetown is an educational prototype. It has not been clinically validated, and it must not be used for patient care or medical advice.</p>
+        <ul>
+          <li>It handles one medicine in tablets, pills or capsules, with the same dose every time.</li>
+          <li>It does not handle discharge sheets, several medicines, “as needed” doses, or advice on when to get help.</li>
+          <li>The dummies are not people. Code hides part of the label from each one, and a language model acts on what is left.</li>
+          <li>Six barriers do not cover everyone. The labels are in English only.</li>
+        </ul>
+        <p><a href="/how-real">How real are the dummies?</a> compares one of them with 359 patients from a published study.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Gemini reads and rewrites the labels inside Dosetown. Claude helped with the idea, the code and the writing.</p>
+    <p><a href="/privacy">Privacy</a> <a href="https://github.com/YOUR-GITHUB/dosetown">Source code</a></p>
+  </footer>
+
+  <template id="roomTemplate">
+    <li class="room">
+      <div class="room-head">
+        <h3></h3>
+        <svg class="badge" aria-hidden="true"><use href="#i-wait"></use></svg>
+      </div>
+      <p class="barrier"></p>
+      <div class="notes"></div>
+      <svg class="scene" viewBox="0 0 240 88" aria-hidden="true" focusable="false">
+        <rect class="wall" width="240" height="88"/>
+        <g class="line">
+          <rect class="window" x="148" y="8" width="50" height="34"/>
+          <path d="M173 8v34M148 25h50"/>
+        </g>
+        <g class="prop poster">
+          <rect class="line paper" x="92" y="9" width="40" height="22"/>
+          <text x="112" y="25" text-anchor="middle"></text>
+        </g>
+        <g class="line">
+          <path d="M94 62h30M109 62v23"/>
+          <rect class="vial" x="103" y="46" width="12" height="16"/>
+          <rect class="paper" x="101" y="40" width="16" height="7"/>
+          <path d="M232 48v37M140 76v9"/>
+          <rect class="paper" x="138" y="66" width="94" height="11"/>
+          <rect class="paper" x="205" y="57" width="24" height="9" rx="4"/>
+        </g>
+        <g class="up">
+          <path class="limb" d="M51 58 46 83M61 58l5 25M46 41 37 58"/>
+          <path class="limb rest" d="M66 41l9 17"/>
+          <path class="limb take" d="M66 41l14-6-9-13"/>
+          <path class="bone" d="M51 58 46 83M61 58l5 25M46 41 37 58"/>
+          <path class="bone rest" d="M66 41l9 17"/>
+          <path class="bone take" d="M66 41l14-6-9-13"/>
+          <rect class="line paper" x="45" y="35" width="22" height="27" rx="6"/>
+          <circle class="line head" cx="56" cy="20" r="13"/>
+          <path class="solid" d="M56 20V7a13 13 0 0 1 13 13zM56 20v13a13 13 0 0 1-13-13z"/>
+          <g class="line prop glasses"><circle class="paper" cx="50" cy="19" r="5"/><circle class="paper" cx="63" cy="19" r="5"/><path d="M55 19h3"/></g>
+          <g class="line prop cap"><path class="cap-fill" d="M43 12a13 11 0 0 1 26 0zM40 13h38"/></g>
+          <g class="bubble">
+            <circle cx="24" cy="19" r="13"/>
+            <path d="M24 3l16 16-16 16L8 19z"/>
+            <text x="24" y="24" text-anchor="middle"></text>
+          </g>
+        </g>
+        <g class="down">
+          <circle class="line head" cx="214" cy="50" r="12"/>
+          <path class="solid" d="M214 50V38a12 12 0 0 1 12 12zM214 50v12a12 12 0 0 1-12-12z"/>
+          <path class="line blanket" d="M139 66V59c18-9 44-9 62 0v7z"/>
+          <text class="zzz" x="176" y="54">z z</text>
+        </g>
+        <text class="out" x="60" y="60" text-anchor="middle">at work</text>
+      </svg>
+      <div class="strip" aria-hidden="true"><span class="playhead"></span></div>
+      <p class="status"></p>
+      <ul class="sr-only doses"></ul>
+    </li>
+  </template>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2 7 7M17 17l2.8 2.8M4.2 19.8 7 17M17 7l2.8-2.8" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M15 2a10.5 10.5 0 1 0 7 15A9 9 0 0 1 15 2z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></symbol>
+    <symbol id="i-wait" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M6.5 12.5l4 4 7-8.5" fill="none" stroke="#fff" stroke-width="3"/></symbol>
+    <symbol id="i-bad" viewBox="0 0 24 24"><path d="M12 0l12 12-12 12L0 12z"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="3"/></symbol>
+    <symbol id="i-ask" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#ffd100" stroke="#000" stroke-width="2.5"/><path d="M8.5 9.5a3.5 3.5 0 1 1 5 3.1c-1 .5-1.5 1-1.5 2.1M12 17v2" fill="none" stroke="#000" stroke-width="2.5"/></symbol>
+  </svg>
+</body>
+</html>

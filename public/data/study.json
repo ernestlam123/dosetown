@@ -1,0 +1,22 @@
+{
+  "citation": "Davis TC, Federman AD, Bass PF, et al. Improving patient understanding of prescription drug label instructions. J Gen Intern Med. 2009;24(1):57-62.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2607498",
+  "patients": 359,
+  "groups": [
+    { "id": "adequate", "name": "Adequate", "patients": 195, "realm": [61, 66] },
+    { "id": "marginal", "name": "Marginal", "patients": 109, "realm": [45, 60] },
+    { "id": "low", "name": "Low", "patients": 55, "realm": [0, 44] }
+  ],
+  "labels": [
+    { "drug": "Atenolol", "text": "Take one tablet by mouth once daily.", "pillsPerDose": 1, "dosesPerDay": 1, "human": [84, 78, 74] },
+    { "drug": "Atenolol", "text": "Take 1 pill by mouth every day. Take in the morning.", "pillsPerDose": 1, "dosesPerDay": 1, "human": [91, 92, 72] },
+    { "drug": "Atenolol", "text": "Take 1 pill by mouth every day. Take at 8 a.m.", "pillsPerDose": 1, "dosesPerDay": 1, "times": [8], "human": [86, 83, 76] },
+    { "drug": "Metformin", "text": "Take 1 pill by mouth every 12 hours.", "pillsPerDose": 1, "dosesPerDay": 2, "human": [61, 51, 30] },
+    { "drug": "Metformin", "text": "Take one tablet by mouth twice daily.", "pillsPerDose": 1, "dosesPerDay": 2, "human": [90, 78, 70] },
+    { "drug": "Metformin", "text": "Take 2 pills by mouth every day. Take 1 with breakfast and 1 with supper.", "pillsPerDose": 1, "dosesPerDay": 2, "human": [88, 84, 78] },
+    { "drug": "Metformin", "text": "Take 2 pills by mouth every day. Take 1 at 8 a.m. and 1 at 5 p.m.", "pillsPerDose": 1, "dosesPerDay": 2, "times": [8, 17], "human": [85, 69, 74] },
+    { "drug": "Glyburide", "text": "Take two tablets by mouth twice daily.", "pillsPerDose": 2, "dosesPerDay": 2, "human": [71, 57, 33] },
+    { "drug": "Glyburide", "text": "Take 2 pills in the morning and 2 pills in the evening.", "pillsPerDose": 2, "dosesPerDay": 2, "human": [92, 88, 76] },
+    { "drug": "Glyburide", "text": "Take 2 pills by mouth at 8 a.m. and 2 pills at 6 p.m.", "pillsPerDose": 2, "dosesPerDay": 2, "times": [8, 18], "human": [90, 86, 76] }
+  ]
+}

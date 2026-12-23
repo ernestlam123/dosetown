@@ -1,0 +1,20 @@
+{
+  "name": "dosetown",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x || 24.x"
+  },
+  "scripts": {
+    "test": "node --test",
+    "dev": "node scripts/dev.mjs",
+    "dev:fake": "node scripts/dev.mjs --fake",
+    "record": "node scripts/record.mjs",
+    "record:fake": "node scripts/record.mjs --fake",
+    "validate": "node scripts/validate.mjs",
+    "validate:fake": "node scripts/validate.mjs --fake",
+    "preflight": "node scripts/preflight.mjs",
+    "gallery": "node scripts/gallery.mjs",
+    "gallery:fake": "node scripts/gallery.mjs --fake"
+  }
+}

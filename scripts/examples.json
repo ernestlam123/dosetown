@@ -1,0 +1,14 @@
+[
+  {
+    "label": "Take two tablets by mouth twice daily.",
+    "plan": { "drug": null, "pillsPerDose": 2, "dosesPerDay": 2, "days": null }
+  },
+  {
+    "label": "Take 1 pill by mouth every 12 hours.",
+    "plan": { "drug": null, "pillsPerDose": 1, "dosesPerDay": 2, "days": null }
+  },
+  {
+    "label": "Amoxicillin 500 mg. Take one capsule by mouth three times daily for 10 days. Do not stop early.",
+    "plan": { "drug": "Amoxicillin", "pillsPerDose": 1, "dosesPerDay": 3, "days": 10 }
+  }
+]
