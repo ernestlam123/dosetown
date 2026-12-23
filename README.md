@@ -47,41 +47,40 @@ flowchart TD
 You need Node.js 22 or 24. There is nothing to install.
 
 ```
-npm test            # 44 tests, no key needed
+npm test            # 48 tests, no key needed
 npm run dev:fake    # the site at http://localhost:3000 with a scripted stand-in, no key and no cost
 ```
 
-For the real model, copy `.env.example` to `.env`, put your Gemini API key in it, and run:
+For the real model, get a free key from [Google AI Studio](https://aistudio.google.com/api-keys), copy `.env.example` to `.env`, put the key in it, and run:
 
 ```
-npm run dev         # the site with real Gemini
+npm run dev         # the site with real Gemini, where you can test your own label
 npm run record      # records the runs that play on the home page
-npm run validate    # compares one dummy with the 359 patients (540 short model calls, can be continued)
+npm run validate    # compares one dummy with the 359 patients (540 short model calls, can be continued the next day)
 npm run gallery     # takes 3:2 screenshots with the Chrome or Edge on your computer
 npm run preflight   # checks for placeholder data, leaked keys and broken links
 ```
 
-The Gemini API is for people aged 18 or older, and Google does not offer it [everywhere](https://ai.google.dev/gemini-api/docs/available-regions). `vercel.json` runs the function in the United States.
+Without billing on the Google project, this costs nothing. The scripts spread their calls out to stay inside the free quota. Google may use free-quota text to improve its products, so only enter made-up labels. The Gemini API is for people aged 18 or older, and Google does not offer it [everywhere](https://ai.google.dev/gemini-api/docs/available-regions).
 
 The stand-in follows a few simple rules. It is not a language model, and the page marks its output as placeholder data.
 
 ## Deploy
 
-1. Push to GitHub and import the repository in Vercel. No build settings are needed.
-2. Add the environment variable `GEMINI_API_KEY` and redeploy.
-3. In Vercel, open **Firewall** and add a rate limit rule for the path `/api/dosetown`: 20 requests per 60 seconds per IP address. The Hobby plan includes one such rule.
-4. In Google AI Studio, open **Spend** and set a monthly spend cap. This is the hard stop.
-5. Run `npm run preflight -- https://your-site.vercel.app`.
+Push to GitHub and import the repository in Vercel. No build settings and no environment variables are needed. Then run `npm run preflight -- https://your-site.vercel.app`.
+
+**The public site only plays recorded runs.** It has no key, so there is nothing to leak and nothing to pay. The function answers every live request with "switched off".
+
+To offer live tests to everyone, use a paid Gemini project (Google requires that for users in the European Economic Area, Switzerland and the UK), set `LIVE` to `true` in [`public/settings.js`](public/settings.js), update the privacy page, set a spend cap in Google AI Studio, add a Vercel Firewall rate limit for `/api/dosetown`, and set these variables in Vercel:
 
 | Setting | Default | Meaning |
 |---|---|---|
 | `GEMINI_API_KEY` | none | Kept on the server only |
-| `GEMINI_MODEL` | `gemini-3.8-flash` | Any Gemini model with JSON output |
+| `DOSETOWN_LIVE` | off | `on` allows live tests |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Any Gemini model with JSON output |
+| `GEMINI_RPM` | no limit (12 on your computer) | Spreads calls out, in calls per minute |
 | `LIMIT_PER_VISITOR_HOUR` | 200 | Model calls per visitor and hour. A full run uses up to 31, not counting retries |
 | `LIMIT_PER_DAY` | 2000 | Model calls per server instance and day |
-| `DOSETOWN_LIVE` | on | `off` pauses live tests. The recorded runs keep working |
-
-The limits in the code are counted in memory by each server instance, so they slow down abuse but cannot guarantee a total. That is why steps 3 and 4 matter.
 
 ## How real are the dummies?
 
@@ -104,13 +103,14 @@ The page `/how-real` compares the "Limited vocabulary" dummy with the patients f
 ## Security and privacy
 
 - No accounts, cookies, database, analytics or third-party requests.
+- The public site has no key and sends nothing to an AI service. Live tests are off by default on the server too.
 - The label is treated as data: markers are stripped, answers must match a schema, and code checks them again.
 - Only error codes are logged, never text from a visitor or a message from Google.
 - Strict security headers with no inline code. See [`vercel.json`](vercel.json) and the [privacy page](public/privacy.html).
 
 ## Use of AI
 
-- **Gemini** (`gemini-3.8-flash`) is the model inside Dosetown. It reads the plan, acts for the dummies and rewrites labels.
+- **Gemini** (`gemini-3.5-flash-lite`) is the model inside Dosetown. It reads the plan, acts for the dummies and rewrites labels.
 - **Claude** helped with the idea, the code, the design, the tests and the texts.
 
 ## Credits

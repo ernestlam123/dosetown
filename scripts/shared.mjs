@@ -8,7 +8,6 @@ import { fakeFetch } from './fake-gemini.mjs';
 export const root = fileURLToPath(new URL('..', import.meta.url));
 export const fake = process.argv.includes('--fake');
 
-const PRICE = { model: 'gemini-3.8-flash', in: 0.75, out: 3.75, until: '31 December 2026' }; // US dollars per million tokens
 const usage = { calls: 0, in: 0, out: 0 };
 export const onUsage = (u) => {
   usage.calls++;
@@ -17,9 +16,7 @@ export const onUsage = (u) => {
 };
 export function printUsage() {
   if (fake) return;
-  const cost = (usage.in * PRICE.in + usage.out * PRICE.out) / 1e6;
-  console.log(`${usage.calls} model calls, ${usage.in} input and ${usage.out} output tokens.`
-    + (modelName() === PRICE.model ? ` About $${cost.toFixed(2)} at the price that is valid until ${PRICE.until}.` : ''));
+  console.log(`${usage.calls} model calls, ${usage.in} input and ${usage.out} output tokens. Without billing on the Google project, this is free.`);
 }
 
 export function setup() {
@@ -30,6 +27,7 @@ export function setup() {
     return;
   }
   try { process.loadEnvFile(join(root, '.env')); } catch { /* no .env file */ }
+  process.env.GEMINI_RPM ||= '12'; // the free quota of the default model allows about 15 a minute
   if (!process.env.GEMINI_API_KEY) {
     console.error('GEMINI_API_KEY is not set. Copy .env.example to .env and put your key in it.');
     process.exit(1);
@@ -45,13 +43,14 @@ export function save(path, data) {
 }
 
 const HINTS = {
+  DAILY_LIMIT: 'The free quota for today is used up. It starts again at midnight Pacific time (17:00 in Japan, 16:00 in Taiwan).',
   API_KEY_INVALID: 'Google does not accept the key. Check GEMINI_API_KEY in .env.',
   FAILED_PRECONDITION: 'Google does not offer the Gemini API where you are, or the project needs billing. Taiwan is supported. Hong Kong, Macau and mainland China are not. See https://ai.google.dev/gemini-api/docs/available-regions',
   400: 'Google refused the request. Check GEMINI_API_KEY and GEMINI_MODEL in .env.',
   401: 'Google does not accept the key. Check GEMINI_API_KEY in .env.',
   403: 'Google does not accept the key. Check GEMINI_API_KEY in .env and that the project may use this model.',
   404: 'Google does not know this model. Check GEMINI_MODEL in .env.',
-  429: 'The quota or spend cap is used up, or too many calls came at once. Wait a minute, or check the limits in Google AI Studio.',
+  429: 'Google says the limit is reached. Wait a few minutes, or look at the Rate limit page in Google AI Studio.',
   network: 'No connection to Google. Check the internet connection.',
   timeout: 'Google was too slow. Try again.',
 };

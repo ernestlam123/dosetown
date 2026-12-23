@@ -10,6 +10,7 @@
   <link rel="modulepreload" href="/stage.js">
   <link rel="modulepreload" href="/dom.js">
   <link rel="modulepreload" href="/loop.js">
+  <link rel="modulepreload" href="/settings.js">
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.js"></script>
 </head>
@@ -66,7 +67,11 @@
 
     <section class="row" id="try" aria-labelledby="h-try">
       <h2 id="h-try">Test your own label</h2>
-      <div>
+      <div id="tryOff" class="prose">
+        <p>Live tests are switched off on this public site. It plays recorded runs, so it needs no key and sends nothing to an AI service.</p>
+        <p>To test a label of your own, run Dosetown on your computer with a free Gemini key. <a href="https://github.com/ernestlam123/dosetown#run-it">How to run it</a></p>
+      </div>
+      <div id="tryLive" hidden>
         <form id="labelForm">
           <div class="field">
             <label for="label">Medicine label</label>

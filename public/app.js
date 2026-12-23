@@ -1,5 +1,6 @@
 import { $, curly, el, labelText, niceDate, versionName } from './dom.js';
 import { passed, runLoop } from './loop.js';
+import { LIVE, STAND_IN } from './settings.js';
 import { createStage } from './stage.js';
 
 const stage = createStage();
@@ -83,7 +84,7 @@ async function loadRecording() {
     const hour = asked('hour', 72);
     showRecorded(first, hour === null ? null : { hour, version: asked('version', recording.runs[first].rounds.length - 1) ?? 0 });
   } catch {
-    $('verdict').textContent = 'The recorded run did not load. Reload the page, or test your own label below.';
+    $('verdict').textContent = 'The recorded run did not load. Reload the page to try again.';
   }
 }
 $('runs').addEventListener('change', (e) => (e.target.value === 'live' ? showLive() : showRecorded(Number(e.target.value))));
@@ -91,7 +92,7 @@ $('runs').addEventListener('change', (e) => (e.target.value === 'live' ? showLiv
 // A finished live run stays in the list until the page is closed.
 let live = null;
 function showLive() {
-  $('placeholder').hidden = true;
+  $('placeholder').hidden = !STAND_IN;
   $('source').textContent = 'Live run';
   stage.load({ ...live, live: false });
   renderLog(live);
@@ -166,7 +167,7 @@ onSubmit('planForm', async () => {
         seen.push(s.round);
         if (seen.length === 1) {
           run.rounds = [s.round];
-          $('placeholder').hidden = true;
+          $('placeholder').hidden = !STAND_IN;
           addLiveOption(confirmed.text);
           $('source').textContent = 'Live run';
           stage.load(run);
@@ -191,4 +192,6 @@ onSubmit('planForm', async () => {
   renderSignoff(run);
 });
 
+$('tryLive').hidden = !LIVE;
+$('tryOff').hidden = LIVE;
 loadRecording().finally(() => document.body.classList.remove('loading'));

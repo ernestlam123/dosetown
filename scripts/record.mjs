@@ -16,19 +16,20 @@ let previous = {};
 try { previous = JSON.parse(readFileSync(join(root, OUT), 'utf8')); } catch { /* first recording */ }
 
 const call = (action, data) => {
-  const options = { onUsage, deadline: Date.now() + 50_000 };
+  const options = { onUsage, patient: true };
   if (action === 'test') return runTest(data.text, data.plan, options);
   return runRewrite(data, options);
 };
 const same = (a, b) => ['pillsPerDose', 'dosesPerDay', 'days'].every((k) => a?.[k] === b[k]);
 
 const runs = [];
+if (source() === 'gemini-api') console.log(`Recording with ${model()}. The calls are spread out to stay inside the free quota, so this takes 5 to 10 minutes.`);
 try {
   for (const example of examples) {
     const label = tidy(example.label);
     const plan = cleanPlan(example.plan); // written by a person, like the confirm step on the page
     console.log(`\nLabel: ${label.replace(/\n/g, ' / ')}`);
-    const read = await readPlan(label, { onUsage });
+    const read = await readPlan(label, { onUsage, patient: true });
     const planMatched = same(read.plan, plan);
     console.log(planMatched ? '  The model read the plan correctly.' : `  The model read a different plan: ${JSON.stringify(read.plan ?? read.unsupported)}. Using the one in examples.json.`);
     const run = await runLoop({

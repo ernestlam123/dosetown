@@ -36,3 +36,8 @@ test('placeholder data says that it is placeholder data', () => {
   assert.match(read('public/index.html'), /id="placeholder"/);
   assert.match(read('public/app.js'), /\$\('placeholder'\)\.hidden = real/);
 });
+
+test('the public site has live tests off, and its privacy page says so', () => {
+  assert.match(read('public/settings.js'), /^export const LIVE = false;$/m);
+  assert.match(read('public/privacy.html'), /This site plays recorded runs/);
+});

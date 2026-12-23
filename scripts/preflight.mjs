@@ -1,6 +1,6 @@
 // Checks to run before sharing the site.
 //   npm run preflight                               the files in this folder
-//   npm run preflight -- https://your-site.vercel.app   the files and the live site (makes one Gemini call)
+//   npm run preflight -- https://your-site.vercel.app   the files and the live site
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
@@ -96,7 +96,8 @@ if (site) {
     test((await post({ Origin: 'https://example.com' })).status === 403, 'the function refuses other websites');
     const r = await post({ Origin: site });
     const body = await r.json().catch(() => ({}));
-    test(r.status === 200 && body.plan?.pillsPerDose === 2, 'the function reads a label with Gemini', `the function answers ${r.status}: ${body.error ?? 'no plan'}. Check GEMINI_API_KEY in Vercel and redeploy.`);
+    if (!/LIVE = true/.test(read('public/settings.js'))) test(r.status === 503, 'live tests are off, so the site cannot spend anything', `live tests should be off, but the function answers ${r.status}`);
+    else test(r.status === 200 && body.plan?.pillsPerDose === 2, 'the function reads a label with Gemini', `the function answers ${r.status}: ${body.error ?? 'no plan'}. Check GEMINI_API_KEY in Vercel and redeploy.`);
   } catch (e) { todo(`the live site did not answer (${e.message})`); }
 }
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy | Dosetown</title>
-  <meta name="description" content="What Dosetown does with the text you enter, and what it does not collect.">
+  <meta name="description" content="What Dosetown does and does not collect.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/next.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
@@ -23,24 +23,23 @@
     <section class="page headline">
       <h1>Privacy</h1>
       <div class="prose">
-        <p>Dosetown has no accounts, no cookies, no analytics and no database. Do not enter names, birth dates, prescription numbers or any other personal details.</p>
+        <p>Dosetown has no accounts, no cookies, no analytics and no database.</p>
       </div>
     </section>
 
     <section class="row" aria-labelledby="h-text">
-      <h2 id="h-text">The label you enter</h2>
+      <h2 id="h-text">What you do here</h2>
       <div class="prose">
-        <p>When you press “Read this label”, the text goes to our server on Vercel and from there to Google's Gemini API. Each test and rewrite sends the current label again. Our code does not store the text and does not write it to a log.</p>
-        <p>We use the paid Gemini API. Under <a href="https://ai.google.dev/gemini-api/terms">Google's terms</a> for paid services, Google does not use prompts or answers to improve its products. It keeps them for a limited time to detect misuse, to keep the service secure, and where the law requires it.</p>
-        <p>The recorded runs on the home page send nothing.</p>
+        <p>This site plays recorded runs. Nothing on it asks you for text, and nothing you do here is sent to an AI service.</p>
+        <p>Vercel hosts this site and handles technical data such as internet addresses in its own logs. See <a href="https://vercel.com/legal/privacy-policy">Vercel's privacy policy</a>.</p>
       </div>
     </section>
 
-    <section class="row" aria-labelledby="h-limit">
-      <h2 id="h-limit">The limit on live tests</h2>
+    <section class="row" aria-labelledby="h-own">
+      <h2 id="h-own">If you run it yourself</h2>
       <div class="prose">
-        <p>To stop one visitor from using up the budget, the server counts tests per internet address. It keeps a scrambled code in memory instead of the address, for about an hour. The code disappears when the server restarts, and it is never written to disk.</p>
-        <p>Vercel hosts this site and handles technical data such as internet addresses in its own logs. See <a href="https://vercel.com/legal/privacy-policy">Vercel's privacy policy</a>.</p>
+        <p>Dosetown can also test your own label when you run it on your computer with your own Gemini key. The text then goes to Google. With the free quota, <a href="https://ai.google.dev/gemini-api/terms">Google's terms</a> allow it to use the text to improve its products, and people may review it. Use made-up labels only, never a real person's.</p>
+        <p>The recorded runs were made this way, with labels we wrote ourselves or took from a published study.</p>
       </div>
     </section>
 
@@ -54,7 +53,7 @@
     <section class="row" aria-labelledby="h-who">
       <h2 id="h-who">Who can use it</h2>
       <div class="prose">
-        <p>Live tests are for people aged 18 or older, because Google's terms require it. Dosetown is an educational prototype. It has not been clinically validated, and it does not give medical advice.</p>
+        <p>To run live tests on your own computer you have to be 18 or older, because Google's terms require it. Dosetown is an educational prototype. It has not been clinically validated, and it does not give medical advice.</p>
         <p>Questions? <a href="https://github.com/ernestlam123/dosetown/issues">Open an issue on GitHub</a>.</p>
       </div>
     </section>

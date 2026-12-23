@@ -26,6 +26,8 @@ export default async function handler(req, res) {
 
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return send(405, { error: 'POST only' }); }
   if (!sameOrigin(req)) return send(403, { error: 'Not allowed' });
+  // Off unless it is switched on, so a public site without a paid key can never call the model.
+  if (process.env.DOSETOWN_LIVE !== 'on') return send(503, { error: 'Live tests are switched off on this site. The recorded runs still work.' });
   if (Number(req.headers['content-length'] ?? 0) > MAX_BODY) return send(413, { error: 'Too much text.' });
 
   let body;
@@ -35,9 +37,6 @@ export default async function handler(req, res) {
   const text = tidy(body.text);
   if (!text) return send(400, { error: 'Enter a label first.' });
   if (!Object.hasOwn(COST, body.action)) return send(400, { error: 'Unknown action' });
-  if (process.env.DOSETOWN_LIVE === 'off') {
-    return send(503, { error: 'Live tests are paused. The recorded runs still work.' });
-  }
   const spend = () => {
     const limit = take(visitor(req), COST[body.action]);
     if (limit.ok) return true;

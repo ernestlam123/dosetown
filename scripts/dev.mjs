@@ -14,7 +14,9 @@ const TYPES = {
   '.png': 'image/png', '.txt': 'text/plain; charset=utf-8',
 };
 
-export async function startServer({ fake = false, port = 3000 } = {}) {
+// live: turns the live test on, as on your own computer. The public site keeps it off.
+export async function startServer({ fake = false, live = false, port = 3000 } = {}) {
+  if (live) process.env.DOSETOWN_LIVE = 'on';
   if (fake) { process.env.GEMINI_API_KEY = 'fake'; globalThis.fetch = fakeFetch; }
   const { default: handler } = await import('../api/dosetown.js');
   const { headers } = JSON.parse(await readFile(join(root, 'vercel.json'), 'utf8'));
@@ -33,6 +35,7 @@ export async function startServer({ fake = false, port = 3000 } = {}) {
       return handler(req, res);
     }
 
+    if (live && path === '/settings.js') { res.writeHead(200, { 'Content-Type': TYPES['.js'] }); return res.end(`export const LIVE = true;\nexport const STAND_IN = ${fake};\n`); }
     if (path.endsWith('.html')) { res.writeHead(308, { Location: path.replace(/(?:index)?\.html$/, '') || '/' }); return res.end(); }
     const safe = normalize(path).replace(/^([/\\])+/, '');
     const names = path === '/' ? ['index.html'] : extname(safe) ? [safe] : [`${safe}.html`];
@@ -58,6 +61,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     process.exit(1);
   }
   const port = Number(process.env.PORT) || 3000;
-  await startServer({ fake, port });
+  if (!fake) process.env.GEMINI_RPM ||= '12';
+  await startServer({ fake, port, live: true });
   console.log(`Dosetown runs at http://localhost:${port} (${fake ? 'scripted stand-in, not Gemini' : 'real Gemini'})`);
 }

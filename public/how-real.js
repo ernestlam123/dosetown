@@ -60,6 +60,7 @@ function explain(study, v) {
     return;
   }
   const { main, baseline } = v;
+  $('readings').textContent = String(v.readings);
   const closer = main.mae < baseline.mae;
   const range = (r, d) => (r ? ` (range from repeated readings: ${r[0].toFixed(d)} to ${r[1].toFixed(d)})` : '');
   $('answer').replaceChildren(

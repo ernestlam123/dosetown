@@ -1,5 +1,6 @@
 // Gives the "Limited vocabulary" dummy the ten labels that 359 real patients read, and compares the scores.
 //   npm run validate        real Gemini, needs GEMINI_API_KEY in .env
+//   npm run validate -- 10  fewer readings, if the free quota is too small for 20
 //   npm run validate:fake   scripted stand-in; prints numbers but never saves them
 // The result is saved whether it is good or bad. Progress is kept in .cache, so it can be stopped and continued.
 import { createHash } from 'node:crypto';
@@ -11,7 +12,7 @@ import { askJson } from '../lib/gemini.js';
 import { STUDY, isRight, missRate, summarize, variants } from '../lib/study.js';
 import { explain, fake, model, onUsage, printUsage, root, save, setup, source } from './shared.mjs';
 
-const READINGS = 20; // per distinct masked text
+const READINGS = Number(process.argv.slice(2).find((a) => /^([5-9]|[1-9]\d)$/.test(a))) || 20; // per distinct masked text
 const WORKERS = 6;
 const CACHE = '.cache/validation.json';
 const OUT = 'public/data/validation.json';
@@ -31,9 +32,11 @@ if (!fake) {
 }
 
 const todo = [];
+cache.answers = cache.answers.map((a) => a.slice(0, READINGS));
 for (let n = 0; n < READINGS; n++) jobs.forEach((_, j) => { if (n >= cache.answers[j].length) todo.push(j); });
 const total = jobs.length * READINGS;
 console.log(`${jobs.length} distinct masked labels, ${READINGS} readings each: ${total} model calls, ${total - todo.length} already done.`);
+if (!fake && todo.length) console.log(`The calls are spread out to stay inside the free quota: about ${Math.ceil(todo.length / Number(process.env.GEMINI_RPM))} minutes.`);
 
 let done = total - todo.length;
 let failed = null;
@@ -41,7 +44,7 @@ await Promise.all(Array.from({ length: WORKERS }, async () => {
   while (todo.length && !failed) {
     const j = todo.shift();
     try {
-      const raw = await askJson(jobs[j].prompt, READING_SCHEMA, { onUsage });
+      const raw = await askJson(jobs[j].prompt, READING_SCHEMA, { onUsage, patient: true });
       cache.answers[j].push(isRight(jobs[j].label, cleanReading(raw)) ? 1 : 0);
       if (++done % 30 === 0) { console.log(`  ${done} of ${total}`); if (!fake) save(CACHE, cache); }
     } catch (e) { failed = e; }

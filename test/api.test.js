@@ -13,6 +13,7 @@ let sent;
 
 beforeEach(() => {
   process.env.GEMINI_API_KEY = 'test-key';
+  process.env.DOSETOWN_LIVE = 'on';
   logs = []; sent = [];
   console.error = (...a) => logs.push(a.join(' '));
   globalThis.fetch = (url, init) => { sent.push(JSON.parse(init.body)); return fakeFetch(url, init); };
@@ -132,6 +133,38 @@ test('the log names the cause of a refusal, but only when it is a plain code', a
     assert.equal((await post({ action: 'plan', text: LABEL })).code, 502);
     assert.equal(logs.at(-1), line);
   }
+});
+
+test('without the switch, the public site never calls the model', async () => {
+  delete process.env.DOSETOWN_LIVE;
+  assert.equal((await post({ action: 'plan', text: LABEL })).code, 503);
+  assert.equal(sent.length, 0);
+});
+
+test('scripts wait out a limit per minute, but stop at once at the daily limit', async () => {
+  const { askJson } = await import('../lib/gemini.js');
+  const real = globalThis.setTimeout; const waits = [];
+  globalThis.setTimeout = (fn, ms) => { waits.push(ms); return real(fn, 0); };
+  const quota = (id) => new Response(JSON.stringify({ error: { status: 'RESOURCE_EXHAUSTED', details: [{ violations: [{ quotaId: id }] }] } }), { status: 429 });
+  let n = 0;
+  globalThis.fetch = async () => (++n < 3 ? quota('GenerateRequestsPerMinutePerProjectPerModel-FreeTier') : answer({ ok: 1 }));
+  assert.deepEqual(await askJson('x', { type: 'object' }, { patient: true }), { ok: 1 });
+  assert.deepEqual(waits.filter((w) => w === 30_000).length, 2);
+  n = 0;
+  globalThis.fetch = async () => { n++; return quota('GenerateRequestsPerDayPerProjectPerModel-FreeTier'); };
+  await assert.rejects(askJson('x', { type: 'object' }, { patient: true }), /model_429_DAILY_LIMIT/);
+  assert.equal(n, 1);
+  globalThis.setTimeout = real;
+});
+
+test('GEMINI_RPM spreads calls out evenly', async () => {
+  const { askJson } = await import('../lib/gemini.js');
+  process.env.GEMINI_RPM = '1200'; // one every 50 ms
+  const at = [];
+  globalThis.fetch = async () => { at.push(performance.now()); return answer({ ok: 1 }); };
+  await Promise.all(Array.from({ length: 6 }, () => askJson('x', { type: 'object' })));
+  delete process.env.GEMINI_RPM;
+  assert.ok(at.at(-1) - at[0] >= 230, `six calls took only ${at.at(-1) - at[0]} ms`);
 });
 
 test('a slow model can never push one request past 60 seconds', async () => {

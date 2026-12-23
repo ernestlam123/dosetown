@@ -40,6 +40,7 @@ test('memory stays bounded when addresses keep changing', () => {
 
 test('the function answers 429 with a wait time, 503 when paused, and bad requests cost nothing', async () => {
   process.env.GEMINI_API_KEY = 'test-key';
+  process.env.DOSETOWN_LIVE = 'on';
   globalThis.fetch = fakeFetch;
   useLimiter(createLimiter({ perVisitor: 7 }));
   const LABEL = 'Take two tablets by mouth twice daily.';
@@ -59,7 +60,6 @@ test('the function answers 429 with a wait time, 503 when paused, and bad reques
   assert.equal(blocked.code, 429);
   assert.ok(Number(blocked.headers['Retry-After']) > 0);
   assert.match(blocked.body.error, /hourly limit/);
-  process.env.DOSETOWN_LIVE = 'off';
-  assert.equal((await post({ action: 'plan', text: LABEL })).code, 503);
   delete process.env.DOSETOWN_LIVE;
+  assert.equal((await post({ action: 'plan', text: LABEL })).code, 503, 'off is the default');
 });
