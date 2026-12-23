@@ -28,6 +28,7 @@ function renderLog(run) {
   const total = run.rounds[0].results.length;
   const items = run.rounds.flatMap((r, i) => logRound(r, i, total));
   const last = run.rounds.at(-1);
+  if (run.planMatched === false) items.unshift(step('Read the dose', el('p', '', 'Gemini read a different dosing plan from this label. A person corrected it before the test.')));
   if (run.outcome === 'needs_human') items.push(step('Stopped to ask a person', el('p', '', curly(last.decision.question)), run.live ? el('p', '', 'Put the answer into the label below, then test it again.') : null));
   if (run.outcome === 'passed') items.push(step('Stopped', el('p', '', run.rounds.length === 1 ? 'The original label already works for all six.' : 'All six took it right, so there is nothing left to fix.')));
   if (run.outcome === 'gave_up') items.push(step('Stopped after four rounds', el('p', '', `${versionName(run.best - 1)} did best, with ${run.rounds[run.best - 1].correct} of ${total}. A person has to finish this label.`)));
@@ -41,6 +42,8 @@ function renderSignoff(run) {
   const times = at > 0 ? run.rounds[at - 1].decision.newTimes ?? [] : [];
   if (run.outcome === 'needs_human') items.push(`The agent needs an answer: ${run.rounds.at(-1).decision.question}`);
   if (times.length) items.push(`${versionName(at)} adds a time of day (${times.join(', ')}) that the original does not give. A pharmacist has to confirm it.`);
+  const every = run.label.match(/every \d+ hours?/i)?.[0].toLowerCase();
+  if (at > 0 && every && !run.rounds[at].text.toLowerCase().includes(every)) items.push(`The original says ${every}. ${versionName(at)} does not, so the time between doses can be longer or shorter. A pharmacist has to decide if that is safe.`);
   for (const r of run.rounds[at].results) if (r.question) items.push(`“${r.name}” asks: ${r.question}`);
   items.push('A pharmacist or doctor has to approve any label that a patient will use.');
   $('signoff').replaceChildren(...items.map((t) => el('li', '', curly(t))));
