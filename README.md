@@ -2,6 +2,8 @@
 
 **Crash-test dummies for medicine labels.** Six dummies live by a pill label for 72 simulated hours. An AI agent rewrites the label and tests it again, up to four rounds, or stops to ask a person.
 
+**Live site:** https://dose-town.vercel.app
+
 ![Dosetown: a building with six rooms, where each dummy sees a different part of the same label](docs/cover.png)
 
 > Educational prototype. Not clinically validated. Not for patient care or medical advice.
