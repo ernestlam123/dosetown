@@ -46,16 +46,17 @@
       <h2 id="h-how">How the dummy reads</h2>
       <div class="prose">
         <p>The study sorted patients with REALM, a test of 66 health words read aloud. Our “Limited vocabulary” dummy misses each uncommon word as often as the middle of a REALM group missed its words: 4% for adequate readers, 20% for marginal readers and 67% for low readers.</p>
-        <p>None of these numbers was fitted to the study's results. We had planned to tune the dummy on the three atenolol labels. When we looked at the masks, we saw that hiding their uncommon words leaves the dose readable, so there was nothing to tune.</p>
+        <p>None of these numbers was fitted to the study's results. We had planned to tune the dummy on the three atenolol labels, but dropped that before the test, because the dose still looked clear to us with their uncommon words hidden. The model disagreed, as you can see below. We did not change the dummy after seeing the result.</p>
         <p>Code hides the words. A language model acts on what is left, and code scores the action. Every possible mask is read <span id="readings">20</span> times.</p>
       </div>
     </section>
 
     <section class="row" aria-labelledby="h-miss">
-      <h2 id="h-miss">What the dummy cannot show</h2>
+      <h2 id="h-miss">Where the dummy goes wrong</h2>
       <div class="prose">
-        <p>“Take 1 pill by mouth every 12 hours.” confused more patients than any other label. Every word in it is common, so the mask hides nothing and the dummy reads all of it. People stumble over more than vocabulary: they also have to turn an interval into times of day.</p>
-        <div id="gaps"></div>
+        <p><strong>Sometimes it reads too well.</strong> “Take 1 pill by mouth every 12 hours.” confused more patients than any other label. Every word in it is common, so the mask hides nothing and the dummy reads all of it. People stumble over more than vocabulary: they also have to turn an interval into times of day.</p>
+        <div id="gaps" class="prose"></div>
+        <p>So a dummy that fails points to a word worth checking. It does not predict how many people will misread a label.</p>
       </div>
     </section>
 

@@ -87,14 +87,18 @@ To offer live tests to everyone, use a paid Gemini project (Google requires that
 The page `/how-real` compares the "Limited vocabulary" dummy with the patients from the study, whatever the result is.
 
 - The dummy misses each uncommon word as often as the middle of the patient's REALM band missed its words: 4%, 20% and 67%. Nothing is fitted to the study's results.
-- We first planned to tune this rate on the three atenolol labels. Hiding their uncommon words leaves the dose readable, so they cannot tune anything. A test in [`test/study.test.js`](test/study.test.js) shows this.
+- We first planned to tune this rate on the three atenolol labels. We dropped that before the test, because the dose still looked clear to us with their uncommon words hidden. The dummy was not changed after the result was known.
 - Every possible mask of the ten labels (27 texts) is read 20 times and weighted by its exact probability.
 - The main comparison uses the seven metformin and glyburide labels in three reading groups: 21 points. It reports Spearman correlation and mean absolute error, next to the error of a constant guess.
+
+**The result was poor.** With `gemini-3.5-flash-lite`, the dummy was 21.6 points away from the patients on average, and the rank correlation was 0.20. Guessing 82% every time would have been 13.7 points away, so a constant guess did better than the dummy.
+
+It goes wrong in both directions. "Take 1 pill by mouth every 12 hours." confused the most patients, but all its words are common, so the dummy always reads it right. With "tablet" hidden, "Take one ▢ by mouth once daily." was read wrong 20 out of 20 times, although 74% of the low readers in the study understood the full label. A dummy that fails points to a word worth checking. It does not predict how many people will misread a label.
 
 ## Limits
 
 - One medicine in tablets, pills or capsules, with a fixed dose. No discharge sheets, no several medicines, no "as needed" doses, no advice on when to get help. English only.
-- The dummies are simple rules, not people. Only one of the six has been compared with patient data. The other five are assumptions.
+- The dummies are simple rules, not people. Only one of the six has been compared with patient data, and it matched poorly. The other five are assumptions.
 - Each dummy reads each version once, and a language model does not always answer the same way. A pass can be luck.
 - The study measured understanding, not what patients did at home. The model may have read the paper during training.
 - The fact lock compares text. It cannot judge whether a label is medically right.

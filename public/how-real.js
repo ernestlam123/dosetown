@@ -71,7 +71,10 @@ function explain(study, v) {
     `Tested with ${v.model} on ${niceDate(v.ranAt)}.`,
   );
   const worst = v.cells.filter((c) => held(study.labels[c.label])).sort((a, b) => Math.abs(b.dummy - b.human) - Math.abs(a.dummy - a.human)).slice(0, 3);
-  $('gaps').replaceChildren(el('p', '', 'The three largest gaps:'), el('ul', '', ...worst.map((c) => {
+  const masked = v.counts[0].find((c) => c.hidden === 1); // the first label has one uncommon word: "tablet"
+  $('gaps').replaceChildren(
+    el('p', '', el('strong', '', 'Sometimes it gives up too easily.'), ` “${study.labels[0].text}” With “tablet” hidden, the label still says how many and how often, but the dummy read it correctly ${masked.right} of ${masked.total} times. In the study, ${pct(study.labels[0].human[2])} of the low readers understood the full label.`),
+    el('p', '', 'The three largest gaps:'), el('ul', '', ...worst.map((c) => {
     const g = study.groups.find((x) => x.id === c.group);
     return el('li', '', `“${study.labels[c.label].text}” ${g.name} readers: patients ${pct(c.human)}, dummy ${pct(c.dummy)}.`);
   })));

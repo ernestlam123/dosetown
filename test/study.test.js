@@ -29,8 +29,8 @@ test('every mask of a label is listed once and the weights add up to 1', () => {
   for (const l of STUDY.labels) for (const p of [0, 0.2, 0.67, 1]) close(variants(l.text).reduce((s, x) => s + weight(x, p), 0), 1);
 });
 
-test('the atenolol labels could not have tuned the dummy', () => {
-  // The worst masks still show the dose, which is why no parameter was fitted.
+test('with every uncommon word hidden, the atenolol labels still show a number and a frequency', () => {
+  // This is why tuning on them was dropped before the test. The real run then showed that the model still fails the first one.
   const worst = STUDY.labels.filter((l) => !HELD_OUT(l)).map((l) => variants(l.text).at(-1).seen);
   assert.deepEqual(worst, ['Take one ▢ by mouth once daily.', 'Take 1 pill by mouth every day. Take in the morning.', 'Take 1 pill by mouth every day. Take at 8 ▢.']);
 });
