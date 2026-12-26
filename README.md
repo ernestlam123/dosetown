@@ -49,7 +49,7 @@ flowchart TD
 You need Node.js 22 or 24. There is nothing to install.
 
 ```
-npm test            # 48 tests, no key needed
+npm test            # 49 tests, no key needed
 npm run dev:fake    # the site at http://localhost:3000 with a scripted stand-in, no key and no cost
 ```
 

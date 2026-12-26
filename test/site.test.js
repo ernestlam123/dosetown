@@ -41,3 +41,20 @@ test('the public site has live tests off, and its privacy page says so', () => {
   assert.match(read('public/settings.js'), /^export const LIVE = false;$/m);
   assert.match(read('public/privacy.html'), /This site plays recorded runs/);
 });
+
+test('a shared link shows a title, a description and a picture', () => {
+  const site = 'https://dose-town.vercel.app';
+  const map = read('public/sitemap.xml');
+  for (const [f, path] of [['index.html', '/'], ['how-real.html', '/how-real'], ['privacy.html', '/privacy']]) {
+    const html = read(`public/${f}`);
+    const og = (name) => html.match(new RegExp(`property="og:${name}" content="([^"]+)"`))?.[1];
+    assert.equal(og('title'), html.match(/<title>([^<]+)</)[1], f);
+    assert.equal(og('description'), html.match(/name="description" content="([^"]+)"/)[1], f);
+    assert.equal(og('image'), `${site}/share.png`, f);
+    assert.equal(og('url'), site + path, f);
+    assert.ok(html.includes(`rel="canonical" href="${site}${path}"`), f);
+    assert.ok(map.includes(`<loc>${site}${path}</loc>`), f);
+  }
+  const png = readFileSync(at('public/share.png'));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+});
